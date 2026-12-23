@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Mini-bankomat"/>
+        <attribute name="authors" value="8Taq"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-23 02:34:26 "/>
+        <attribute name="created" value="OFRhcTtESUdJVEFMX1VaOzIwMjYtMTItMjM7IjAxOjU5OjQ2ICI7MjMyOA=="/>
+        <attribute name="edited" value="OFRhcTtESUdJVEFMX1VaOzIwMjYtMTItMjM7IjAyOjM0OjI2ICI7MTsyNDI4"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="pin, i, summa, san, balans, tanlaw, urinis" type="Integer" array="False" size=""/>
+            <output expression="&quot;pin kirgiz&quot;" newline="True"/>
+            <input variable="san"/>
+            <assign variable="pin" expression="2012"/>
+            <assign variable="urinis" expression="1"/>
+            <while expression="pin!= san and urinis &lt;4">
+                <output expression="&quot;Qate PIN qaytadan kirgiz&quot;" newline="True"/>
+                <input variable="san"/>
+                <assign variable="urinis" expression="urinis + 1"/>
+            </while>
+            <if expression="urinis !=4">
+                <then>
+                    <assign variable="tanlaw" expression="1"/>
+                    <assign variable="balans" expression="200000"/>
+                    <while expression="tanlaw !=0">
+                        <output expression="&quot;Xosh keldiniz&quot;" newline="True"/>
+                        <output expression="&quot;1-balans 2-pul aliw 3-pul saliw 0-shigiw&quot;" newline="True"/>
+                        <input variable="tanlaw"/>
+                        <if expression="tanlaw == 1">
+                            <then>
+                                <output expression="&quot;balans:&quot; &amp; balans" newline="True"/>
+                            </then>
+                            <else>
+                                <if expression="tanlaw == 2">
+                                    <then>
+                                        <output expression="&quot;summa:&quot;" newline="True"/>
+                                        <input variable="summa"/>
+                                        <if expression="summa&gt;balans">
+                                            <then>
+                                                <output expression="&quot;Aqshaniz jetpiydi&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <if expression="samma &lt;= 0 or summa&gt;balans">
+                                                    <then>
+                                                        <output expression="&quot;Qate summa&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <assign variable="balans" expression="balans-summa"/>
+                                                        <output expression="&quot;balans:&quot; &amp; balans" newline="True"/>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="tanlaw == 3">
+                                            <then>
+                                                <output expression="&quot;summa&quot;" newline="True"/>
+                                                <input variable="summa"/>
+                                                <if expression="summa&lt;=0">
+                                                    <then>
+                                                        <output expression="&quot;Qate summa&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <assign variable="balans" expression="balans+summa"/>
+                                                        <output expression="&quot;balans:&quot; &amp;balans" newline="True"/>
+                                                    </else>
+                                                </if>
+                                            </then>
+                                            <else>
+                                                <if expression="3&lt;tanlaw">
+                                                    <then>
+                                                        <output expression="&quot;bunday tanlaw joq&quot;" newline="True"/>
+                                                    </then>
+                                                    <else/>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </while>
+                </then>
+                <else>
+                    <output expression="&quot;karta bloklandi&quot;" newline="True"/>
+                </else>
+            </if>
+            <output expression="&quot;Saw bolin&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
